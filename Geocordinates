@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Share Your Location</title>
+</head>
+<body>
+  <h2>Location Sharing</h2>
+  <button onclick="getLocation()">Share My Location</button>
+
+  <p id="result"></p>
+
+  <script>
+    function getLocation() {
+      if (!navigator.geolocation) {
+        result.innerHTML = "Geolocation is not supported.";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          result.innerHTML =
+            "Latitude: " + position.coords.latitude +
+            "<br>Longitude: " + position.coords.longitude;
+        },
+        function(error) {
+          result.innerHTML = "Permission denied or location unavailable.";
+        }
+      );
+    }
+  </script>
+</body>
+</html>
